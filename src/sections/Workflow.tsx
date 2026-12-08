@@ -14,7 +14,7 @@ export function Workflow() {
   const total = STAGES.reduce((s, x) => s + x.minutes, 0)
   return (
     <Section id="workflow">
-      <Eyebrow n="05">AI Workflow</Eyebrow>
+      <Eyebrow n="02">AI Workflow</Eyebrow>
       <H2>Как это сделано: процесс, а не только результат</H2>
       <p className="reveal mt-5 max-w-2xl text-mute">
         Всё приложение написано в Claude Code. Ниже — что делал агент, что решал я, где модель ошиблась и как это ловилось. Полная версия с

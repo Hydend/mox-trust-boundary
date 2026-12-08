@@ -91,3 +91,10 @@ html.lenis, html.lenis body { height: auto; }
 .enter-btn { animation: pulse-ring 2s ease-out infinite; }
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(239 236 230 / .55); } 70%, 100% { box-shadow: 0 0 0 18px rgb(239 236 230 / 0); } }
 .building:focus-visible > div { outline: 3px solid var(--a); outline-offset: 4px; }
+
+/* Project quarter */
+.awning { background: repeating-linear-gradient(90deg, var(--b) 0 16px, #fff7ea 16px 32px); box-shadow: 0 4px 8px rgb(0 0 0 / .15); }
+.awning-edge { background: radial-gradient(circle at 8px 0, var(--b) 7px, transparent 7.5px) 0 0 / 32px 10px repeat-x, radial-gradient(circle at 8px 0, #fff7ea 7px, transparent 7.5px) 16px 0 / 32px 10px repeat-x; }
+.gate-post { position: absolute; bottom: 0; width: 6px; height: 100%; background: #3a3542; border-radius: 3px; }
+.gate-sign { background: #fff7ea; color: #3a2f55; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
+.bulb { background: #ffe39a; box-shadow: 0 0 calc(var(--night) * 14px) calc(var(--night) * 4px) rgb(255 214 120 / .9); opacity: calc(.45 + var(--night) * .55); animation: twinkle 2.4s ease-in-out infinite; }

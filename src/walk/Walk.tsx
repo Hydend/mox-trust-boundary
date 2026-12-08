@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { COMPANIES, type ReasonId } from '@/data/career'
+import { ALLEY as COMPANIES, type ReasonId } from '@/data/career'
 import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { getLenis } from '@/lib/smooth-scroll'
 import { Building } from '@/walk/Building'
@@ -18,14 +18,24 @@ function measure(): Geo {
   const mobile = vw < 700
   const seg = Math.round(Math.min(620, Math.max(280, vw * (mobile ? 0.78 : 0.42))))
   const charX = Math.round(vw * (mobile ? 0.48 : 0.3))
-  const centers = Array.from({ length: STOPS }, (_, i) => charX + seg * (0.95 + i))
+  // Big buildings are a full segment apart; pavilions of the project quarter sit closer together.
+  const centers: number[] = []
+  for (let i = 0; i < STOPS; i++) {
+    if (i === 0) {
+      centers.push(charX + seg * 0.95)
+      continue
+    }
+    const a = COMPANIES[i - 1]?.project
+    const b = COMPANIES[i]?.project
+    centers.push(centers[i - 1] + seg * (a && b ? 0.62 : a || b ? 0.88 : 1))
+  }
   return { vw, vh, seg, charX, centers, distance: centers[STOPS - 1] - charX, mobile }
 }
 
 // Deterministic skyline + trees so the scene is identical on every visit.
 const SKYLINE = Array.from({ length: 60 }, (_, i) => ({ w: 40 + ((i * 37) % 70), h: 0.12 + (((i * 53) % 100) / 100) * 0.22 }))
 
-export function Walk({ onTrainer }: { onTrainer: () => void }) {
+export function Walk() {
   const scene = useRef<HTMLDivElement>(null)
   const st = useRef<ScrollTrigger | null>(null)
   const [geo, setGeo] = useState<Geo>(() => measure())
@@ -216,7 +226,7 @@ export function Walk({ onTrainer }: { onTrainer: () => void }) {
             {geo.centers.map((c, i) => {
               const isMox = i === moxIndex
               const company = isMox ? ('mox' as const) : COMPANIES[i]
-              const w = geo.seg * (isMox ? 0.7 : 0.6)
+              const w = geo.seg * (isMox ? 0.7 : COMPANIES[i].project ? 0.44 : 0.6)
               const h = sceneH * (isMox ? 0.5 : COMPANIES[i].height)
               return (
                 <Building
@@ -236,6 +246,7 @@ export function Walk({ onTrainer }: { onTrainer: () => void }) {
           <div className="absolute bottom-[6%] font-mono text-[11px] tracking-widest text-black/35 uppercase" style={{ left: geo.charX + 40 }}>
             Старт · 2021 →
           </div>
+          <Quarter geo={geo} sceneH={sceneH} />
         </div>
 
         {/* Walker */}
@@ -270,7 +281,7 @@ export function Walk({ onTrainer }: { onTrainer: () => void }) {
           reasons={reasons}
           onGo={goTo}
           onEnter={() => active !== null && setOpen(active)}
-          activeLabel={activeCompany ? activeCompany.name : active === moxIndex ? 'офис MOX' : null}
+          activeLabel={activeCompany ? (activeCompany.project ? `проект «${activeCompany.name}»` : activeCompany.name) : active === moxIndex ? 'офис MOX' : null}
         />
       </div>
 
@@ -282,10 +293,6 @@ export function Walk({ onTrainer }: { onTrainer: () => void }) {
           reasonsCount={reasons.size + (COMPANIES[open].reason && !reasons.has(COMPANIES[open].reason!) ? 1 : 0)}
           onCollect={() => collect(open)}
           onClose={() => setOpen(null)}
-          onTrainer={() => {
-            setOpen(null)
-            onTrainer()
-          }}
         />
       )}
       {open === moxIndex && (
@@ -297,13 +304,34 @@ export function Walk({ onTrainer }: { onTrainer: () => void }) {
             // Wait for the modal to unmount: lenis.start() resets any scroll started before it.
             setTimeout(() => goTo(COMPANIES.findIndex((c) => c.reason === id)), 60)
           }}
-          onTrainer={() => {
-            setOpen(null)
-            onTrainer()
-          }}
         />
       )}
     </section>
   )
 }
 
+
+/** Gate and a string of lights over the project quarter. */
+function Quarter({ geo, sceneH }: { geo: Geo; sceneH: number }) {
+  const idx = COMPANIES.map((c, i) => (c.project ? i : -1)).filter((i) => i >= 0)
+  if (!idx.length) return null
+  const from = geo.centers[idx[0]] - geo.seg * 0.36
+  const to = geo.centers[idx[idx.length - 1]] + geo.seg * 0.36
+  const width = to - from
+  const bulbs = Math.max(8, Math.round(width / 46))
+  const top = sceneH * 0.36
+  return (
+    <div className="pointer-events-none absolute bottom-[22%]" style={{ left: from, width, height: top }} aria-hidden="true">
+      <span className="gate-post left-0" />
+      <span className="gate-post right-0" />
+      <span className="gate-sign absolute -top-3 left-0 -translate-x-1/2 -translate-y-full rounded-md px-3 py-1.5 font-display text-[clamp(10px,1.2vw,14px)] font-semibold whitespace-nowrap">
+        Квартал проектов →
+      </span>
+      {Array.from({ length: bulbs + 1 }, (_, i) => {
+        const t = i / bulbs
+        const sag = 4 * t * (1 - t) * 34 // parabola: the garland hangs between the posts
+        return <span key={i} className="bulb absolute size-2.5 -translate-x-1/2 rounded-full" style={{ left: `${t * 100}%`, top: sag, animationDelay: `${(i % 4) * 0.35}s` }} />
+      })}
+    </div>
+  )
+}

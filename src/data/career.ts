@@ -13,17 +13,17 @@ export const REASONS: Record<ReasonId, { n: number; title: string; text: string;
     n: 2,
     title: 'Знаю, где ИИ можно доверять, а где нет',
     text: 'Подключить модель умеют многие. Я определяю, какие шаги модель может вести сама, где нужен человек, и описываю сбои заранее.',
-    proof: 'Astana Hub, команда AI-трансформации: LLM API, RAG, векторные БД, n8n — время обработки документов и обращений −50%.',
+    proof: 'Astana Hub: LLM API, RAG, векторные БД, n8n — время обработки −50%. Свои проекты: агент клиники берёт цены только из базы, ассистент рекрутера не может отправить то, что не прошло проверку кодом.',
   },
   bridge: {
     n: 3,
     title: 'Говорю и на языке бизнеса, и на языке разработки',
     text: 'Превращаю размытые запросы в требования, которые можно проверить: user stories, критерии приёмки, правила, граничные случаи, спецификации API.',
-    proof: 'Alseco: lead BA, документация и бизнес-правила от требования до релиза. Плюс AI-first: проверяю каждый ответ модели сам.',
+    proof: 'Alseco: lead BA, внедрение AI в высоконагруженные системы государственного масштаба, крупные задачи от требования до релиза.',
   },
 }
 
-export type Variant = 'loft' | 'tower' | 'mid' | 'hub' | 'school' | 'office'
+export type Variant = 'loft' | 'tower' | 'mid' | 'hub' | 'school' | 'office' | 'kiosk'
 
 export type Company = {
   id: string
@@ -43,7 +43,9 @@ export type Company = {
   skills: string[]
   metric: { value: string; label: string }
   reason?: ReasonId
-  trainer?: boolean
+  /** Side projects are small pavilions in the «project quarter». */
+  project?: boolean
+  stack?: string[]
 }
 
 export const COMPANIES: Company[] = [
@@ -125,7 +127,6 @@ export const COMPANIES: Company[] = [
     skills: ['LLM API', 'RAG', 'Векторные БД', 'n8n', 'Промпт-дизайн', 'BPMN 2.0'],
     metric: { value: '−50%', label: 'время обработки документов и обращений' },
     reason: 'ai',
-    trainer: true,
   },
   {
     id: 'epam',
@@ -146,24 +147,139 @@ export const COMPANIES: Company[] = [
   {
     id: 'alseco',
     name: 'Alseco',
-    kind: 'АО',
+    kind: 'АО · IT государственного масштаба',
     role: 'Lead Business Analyst',
     period: '05.2026 — сейчас',
     year: '2026',
     variant: 'office',
     color: '#2f8f9d',
     accent: '#c8f1f5',
-    height: 0.5,
-    quote: 'Сейчас я тот, кто переводит хаос в задачи, которые можно проверить.',
+    height: 0.58,
+    quote: 'Здесь ИИ встраивается не в прототип, а в систему с огромной нагрузкой. Ошибка стоит дорого.',
     did: [
-      'Собираю и валидирую требования: user stories, критерии приёмки, бизнес-правила',
-      'Моделирую процессы в BPMN 2.0, описываю интеграции и поведение API',
-      'Веду документацию продукта и change requests до релиза',
+      'Внедряю AI в высоконагруженные системы государственного уровня: где модель снимет ручную работу, а где цена ошибки слишком высока',
+      'Закрываю крупные задачи от первого требования до релиза: бизнес-правила, интеграции, поведение API',
+      'Держу в одной картине бизнес, разработку и QA — решения согласованы до того, как стали кодом',
     ],
-    skills: ['User stories', 'Критерии приёмки', 'Спецификации API', 'Change management'],
-    metric: { value: 'Lead', label: 'бизнес-аналитик, от требования до релиза' },
+    skills: ['AI в highload-системах', 'GovTech-масштаб', 'Интеграции и API', 'Крупные задачи end-to-end'],
+    metric: { value: 'Gov', label: 'IT-системы государственного масштаба' },
     reason: 'bridge',
   },
 ]
 
-export const ALL_SKILLS = COMPANIES.flatMap((c) => c.skills)
+// Own projects: built end to end, most of them with AI at the core. Facts are taken from each project's README.
+export const PROJECTS: Company[] = [
+  {
+    id: 'kommo',
+    project: true,
+    name: 'ИИ-администратор клиники',
+    kind: 'AI-агент + CRM',
+    role: 'Сделал сам: от базы знаний до интеграции с CRM',
+    period: 'свой проект',
+    year: 'AI',
+    variant: 'kiosk',
+    color: '#7c5cff',
+    accent: '#d9ceff',
+    height: 0.27,
+    quote: 'Цена — только из прайса. Всё спорное — человеку.',
+    did: [
+      'Агент отвечает клиентам в WhatsApp, Instagram и Telegram и доводит до записи',
+      'RAG по прайсам трёх филиалов: цена берётся из базы знаний, а не придумывается моделью',
+      'Сам создаёт в Kommo CRM контакт, сделку, резюме диалога и задачу администратору; сложные случаи передаёт человеку',
+    ],
+    skills: ['RAG', 'Tool calling', 'CRM-интеграции'],
+    stack: ['Python', 'FastAPI', 'OpenAI API', 'Kommo API', 'Docker'],
+    metric: { value: '3', label: 'филиала в одной базе знаний' },
+  },
+  {
+    id: 'recruiter',
+    project: true,
+    name: 'Ассистент рекрутера',
+    kind: 'AI в Telegram',
+    role: 'Сделал сам: сценарий, логика, защита от ошибок модели',
+    period: 'свой проект',
+    year: 'AI',
+    variant: 'kiosk',
+    color: '#e0607e',
+    accent: '#ffd3de',
+    height: 0.3,
+    quote: 'Модель предлагает. Код решает, можно ли это отправить.',
+    did: [
+      'Отвечает кандидатам от аккаунта рекрутера по её сценарию: отклик, семь вопросов, передача на собеседование',
+      'Правила без LLM отсекают группы, ботов и знакомых — модель вызывается только там, где она нужна',
+      'Код проверяет каждое решение модели: спам игнорируется, выдуманный контакт не отправляется, непонятное уходит человеку',
+    ],
+    skills: ['Guardrails для LLM', 'Классификация диалогов', 'Telegram-автоматизация'],
+    stack: ['Python', 'Qwen / Claude', 'pytest'],
+    metric: { value: '5', label: 'слоёв от сообщения до ответа' },
+  },
+  {
+    id: 'career-quest',
+    project: true,
+    name: 'Career Quest',
+    kind: 'HackAlem AI · кейс Halyk Bank',
+    role: 'Команда хакатона: продукт и AI-логика рекомендаций',
+    period: 'хакатон',
+    year: 'AI',
+    variant: 'kiosk',
+    color: '#1f9d6b',
+    accent: '#c9f5e1',
+    height: 0.33,
+    quote: 'Рекомендация без объяснения — просто реклама курса.',
+    did: [
+      'Веб-приложение для развития сотрудников банка: где ты сейчас и чего не хватает до следующего грейда',
+      'AI предлагает 1–3 следующих шага и объясняет каждый: какой разрыв закрывает и почему выбран',
+      'Отдельный экран для HR: проседающие компетенции и сотрудники, которым нужна помощь',
+    ],
+    skills: ['Объяснимые рекомендации', 'Gap-анализ навыков', 'HR-аналитика'],
+    metric: { value: '1–3', label: 'шага с объяснением вместо списка курсов' },
+  },
+  {
+    id: 'prorab',
+    project: true,
+    name: 'Прораб Онлайн',
+    kind: 'продукт для стройки',
+    role: 'Сделал с AI-агентами: от ТЗ до прототипа',
+    period: 'свой проект',
+    year: 'PRO',
+    variant: 'kiosk',
+    color: '#f0a81c',
+    accent: '#fff0c4',
+    height: 0.26,
+    quote: 'Одна светлая тема: этим пользуются на улице.',
+    did: [
+      'Рабочий снимает фото и видео или наговаривает голосом — отчёт за день собирается сам',
+      'Бригадир принимает работу или возвращает на переделку с обязательным комментарием',
+      'Руководитель видит все объекты и бригады: кто отчитался, а кто нет',
+    ],
+    skills: ['Роли и права доступа', 'UX для работы в поле'],
+    metric: { value: '3', label: 'роли: владелец, бригадир, рабочий' },
+  },
+  {
+    id: 'poputki',
+    project: true,
+    name: 'Соседи · Попутки',
+    kind: 'мобильное приложение',
+    role: 'Продукт и ТЗ MVP, разработка с AI-агентами',
+    period: 'стартап',
+    year: 'MVP',
+    variant: 'kiosk',
+    color: '#3d9be0',
+    accent: '#cfeaff',
+    height: 0.29,
+    quote: 'Попутчики из своего ЖК — до работы и обратно.',
+    did: [
+      'Совместные поездки на работу для жителей своего и соседних ЖК с совпадающим графиком',
+      '7 зон Астаны и Косшы, матрица из 49 цен; район определяется по координатам',
+      'Kotlin Multiplatform, свой сервер на Ktor и PostgreSQL — работает локальный пилот',
+    ],
+    skills: ['Ценообразование', 'ТЗ для MVP'],
+    stack: ['Kotlin Multiplatform', 'Ktor', 'PostgreSQL'],
+    metric: { value: '49', label: 'цен в матрице 7 зон' },
+  },
+]
+
+/** Order of places along the alley: career, then the project quarter, then the latest chapters. */
+export const ALLEY: Company[] = [...COMPANIES.slice(0, 4), ...PROJECTS, ...COMPANIES.slice(4)]
+
+export const ALL_SKILLS = ALLEY.flatMap((c) => c.skills)

@@ -2,12 +2,11 @@ import { scrollToId } from '@/lib/smooth-scroll'
 
 const LINKS = [
   ['walk', 'Прогулка'],
-  ['board', 'Тренажёр'],
   ['workflow', 'AI Workflow'],
   ['stack', 'Стек'],
 ] as const
 
-export function Nav({ attempts }: { attempts: number }) {
+export function Nav() {
   return (
     <nav className="fixed inset-x-0 top-0 z-40 border-b border-line/60 bg-ink/80 backdrop-blur-md">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-5 sm:px-8">
@@ -36,7 +35,6 @@ export function Nav({ attempts }: { attempts: number }) {
           ))}
           </div>
         </div>
-        {attempts > 0 && <span className="hidden shrink-0 font-mono text-[11px] text-mute md:inline">попыток: {attempts}</span>}
       </div>
     </nav>
   )

@@ -2,18 +2,17 @@ import { useEffect, useRef } from 'react'
 import { ZoneTag } from '@/components/ui'
 import { COMPANIES, REASONS, type ReasonId } from '@/data/career'
 import { gsap, useGSAP } from '@/lib/gsap'
-import { IDEAS } from '@/sections/ForMox'
+import { IDEAS } from '@/data/ideas'
 import { useScrollLock } from '@/walk/Interior'
 
 type Props = {
   reasons: Set<ReasonId>
   onClose: () => void
   onGo: (id: ReasonId) => void
-  onTrainer: () => void
 }
 
 /** The MOX office at the end of the alley: locked until all three reasons are collected. */
-export function Office({ reasons, onClose, onGo, onTrainer }: Props) {
+export function Office({ reasons, onClose, onGo }: Props) {
   const root = useRef<HTMLDivElement>(null)
   const open = reasons.size >= 3
   const ids = Object.keys(REASONS) as ReasonId[]
@@ -42,7 +41,7 @@ export function Office({ reasons, onClose, onGo, onTrainer }: Props) {
   )
 
   return (
-    <div ref={root} className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label="Офис MOX">
+    <div ref={root} className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true" aria-label="Офис MOX">
       <div className="absolute inset-0 bg-[#0b0a16]/95 backdrop-blur" onClick={onClose} />
       {open && <div className="light pointer-events-none absolute top-0 left-1/2 size-[120vmax] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,#9b8cff40,transparent_60%)]" />}
 
@@ -84,7 +83,7 @@ export function Office({ reasons, onClose, onGo, onTrainer }: Props) {
             <>
               <p className="o-item font-mono text-xs tracking-widest text-ai uppercase">Офис MOX · 2026 · добро пожаловать</p>
               <h3 className="o-item mt-3 max-w-3xl font-display text-[clamp(1.6rem,4vw,3rem)] leading-tight font-semibold text-balance">
-                Пять лет, шесть зданий, один рюкзак. Вот почему со мной стоит работать.
+                Пять лет, шесть компаний, пять своих проектов, один рюкзак. Вот почему со мной стоит работать.
               </h3>
 
               <div className="mt-10 grid gap-3 [perspective:900px] lg:grid-cols-3">
@@ -127,9 +126,6 @@ export function Office({ reasons, onClose, onGo, onTrainer }: Props) {
                 <a href="https://linkedin.com/in/zhanibek-zhulkenov" target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold hover:border-paper">
                   LinkedIn
                 </a>
-                <button type="button" onClick={onTrainer} className="rounded-full border border-ai px-6 py-3 text-sm font-semibold text-ai hover:bg-ai hover:text-ink">
-                  Мой подход в деле: тренажёр →
-                </button>
               </div>
             </>
           )}

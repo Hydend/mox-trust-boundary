@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
-import type { Zone } from '@/data/steps'
+
+export type Zone = 'ai' | 'check' | 'human'
 
 export function Section({ id, children, className = '' }: { id: string; children: ReactNode; className?: string }) {
   return (
@@ -25,7 +26,7 @@ export function H2({ children }: { children: ReactNode }) {
 
 export const ZONE_STYLE: Record<Zone, { dot: string; text: string; border: string; bg: string; short: string }> = {
   ai: { dot: 'bg-ai', text: 'text-ai', border: 'border-ai', bg: 'bg-ai', short: 'ИИ' },
-  check: { dot: 'bg-check', text: 'text-check', border: 'border-check', bg: 'bg-check', short: 'ИИ + ✓' },
+  check: { dot: 'bg-check', text: 'text-check', border: 'border-check', bg: 'bg-check', short: 'ИИ + проверка' },
   human: { dot: 'bg-human', text: 'text-human', border: 'border-human', bg: 'bg-human', short: 'Человек' },
 }
 

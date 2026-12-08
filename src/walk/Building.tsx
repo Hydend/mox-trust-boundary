@@ -12,7 +12,7 @@ type Props = {
   onEnter: () => void
 }
 
-const COLS: Record<string, number> = { loft: 3, tower: 4, mid: 3, hub: 5, school: 3, office: 4, mox: 3 }
+const COLS: Record<string, number> = { loft: 3, tower: 4, mid: 3, hub: 5, school: 3, office: 4, mox: 3, kiosk: 2 }
 
 export function Building({ company, left, width, height, active, visited, locked, onEnter }: Props) {
   const isMox = company === 'mox'
@@ -22,7 +22,7 @@ export function Building({ company, left, width, height, active, visited, locked
   const accent = isMox ? '#9b8cff' : c!.accent
   const name = isMox ? 'MOX' : c!.name
   const cols = COLS[variant]
-  const rows = Math.max(2, Math.floor((height * 0.62) / Math.max(26, width / cols / 1.1)))
+  const rows = variant === 'kiosk' ? 1 : Math.max(2, Math.floor((height * 0.62) / Math.max(26, width / cols / 1.1)))
 
   return (
     <button
@@ -41,7 +41,7 @@ export function Building({ company, left, width, height, active, visited, locked
           boxShadow: active ? `0 0 0 3px ${accent}, 0 0 60px -10px ${accent}` : 'inset -14px 0 0 rgb(0 0 0 / .12)',
         }}
       >
-        <div className="absolute inset-x-[9%] top-[8%] grid gap-[6%]" style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, rowGap: 10 }}>
+        <div className={`absolute inset-x-[9%] ${variant === 'kiosk' ? 'top-[34%]' : 'top-[8%]'} grid gap-[6%]`} style={{ gridTemplateColumns: `repeat(${cols}, 1fr)`, rowGap: 10 }}>
           {Array.from({ length: cols * rows }, (_, i) => (
             <span key={i} className="window relative block aspect-[4/5] rounded-[3px]" data-lit={(i * 7 + width) % 3 !== 0}>
               <span className="glow absolute inset-0 rounded-[3px]" />
@@ -71,9 +71,9 @@ export function Building({ company, left, width, height, active, visited, locked
         }`}
         style={{ background: accent, color: '#15131f' }}
       >
-        {isMox ? (locked ? 'Офис MOX · закрыто' : 'Офис MOX · войти') : visited ? `${name} · снова` : `${name} · зайти`}
+        {isMox ? (locked ? 'Офис MOX · закрыто' : 'Офис MOX · войти') : `${c!.project ? 'Проект · ' : ''}${name}${visited ? ' ✓' : ''}`}
       </span>
-      {!isMox && (
+      {!isMox && !c!.project && (
         <span className="pointer-events-none absolute -top-7 left-1 font-mono text-[11px] font-semibold opacity-70" style={{ color: 'var(--ink-on-sky)' }}>
           {c!.year}
           {visited && ' ✓'}
@@ -93,6 +93,8 @@ function bodyBg(variant: string, color: string) {
       return `repeating-linear-gradient(180deg, rgb(255 255 255 / .08) 0 3px, transparent 3px 42px), ${color}`
     case 'mox':
       return `linear-gradient(180deg, #221d3d, ${color})`
+    case 'kiosk':
+      return `linear-gradient(180deg, color-mix(in oklab, ${color} 80%, white) 0 14%, ${color} 14%)`
     default:
       return `linear-gradient(180deg, color-mix(in oklab, ${color} 88%, white), ${color})`
   }
@@ -121,6 +123,14 @@ function Roof({ variant, width }: { variant: string; width: number }) {
       )
     case 'office':
       return wrap(<div className="ml-[10%] h-4 w-[30%] rounded-t-sm bg-black/25" />)
+    case 'kiosk':
+      // Striped awning with a scalloped edge, like a pavilion at a fair.
+      return (
+        <div className="pointer-events-none absolute top-0 -left-[6%] z-10 w-[112%]">
+          <div className="awning h-[clamp(16px,3.2vh,26px)] rounded-t-md" />
+          <div className="awning-edge h-2.5" />
+        </div>
+      )
     case 'mox':
       return wrap(
         <div className="flex justify-center pb-1">

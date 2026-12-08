@@ -10,7 +10,6 @@ type Props = {
   reasonsCount: number
   onCollect: () => void
   onClose: () => void
-  onTrainer: () => void
 }
 
 /** Lock page scroll (Lenis + native) while a room is open. */
@@ -27,7 +26,7 @@ export function useScrollLock() {
   }, [])
 }
 
-export function Interior({ company: c, onCollect, onClose, onTrainer, ...initial }: Props) {
+export function Interior({ company: c, onCollect, onClose, ...initial }: Props) {
   // Freeze what the visit looked like on entry: collecting skills updates the parent mid-visit.
   const [{ firstVisit, reasonNew, reasonsCount }] = useState(initial)
   const root = useRef<HTMLDivElement>(null)
@@ -105,7 +104,7 @@ export function Interior({ company: c, onCollect, onClose, onTrainer, ...initial
   const reason = c.reason ? REASONS[c.reason] : null
 
   return (
-    <div ref={root} className="fixed inset-0 z-50" role="dialog" aria-modal="true" aria-label={c.name}>
+    <div ref={root} className="fixed inset-0 z-50 overflow-hidden" role="dialog" aria-modal="true" aria-label={c.name}>
       <div className="absolute inset-0 bg-ink/90 backdrop-blur-sm" onClick={close} />
       <div className="door-l pointer-events-none absolute inset-y-0 left-0 z-10 w-1/2" style={{ background: c.color }} />
       <div className="door-r pointer-events-none absolute inset-y-0 right-0 z-10 w-1/2" style={{ background: c.color }} />
@@ -140,6 +139,19 @@ export function Interior({ company: c, onCollect, onClose, onTrainer, ...initial
             </div>
           </div>
 
+          {c.stack && (
+            <div className="room-item mt-6">
+              <p className="mb-2 font-mono text-xs tracking-widest text-mute uppercase">Стек</p>
+              <div className="flex flex-wrap gap-1.5">
+                {c.stack.map((s) => (
+                  <span key={s} className="rounded-md border border-line px-2.5 py-1 font-mono text-xs text-paper/85">
+                    {s}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
           <div className="room-item mt-6">
             <p className="mb-2 font-mono text-xs tracking-widest text-mute uppercase">{firstVisit ? 'Забираю в рюкзак' : 'Уже в рюкзаке'}</p>
             <div className="flex flex-wrap gap-1.5">
@@ -165,11 +177,6 @@ export function Interior({ company: c, onCollect, onClose, onTrainer, ...initial
             <button type="button" onClick={close} className="rounded-full bg-paper px-5 py-3 text-sm font-semibold text-ink hover:bg-white">
               Идти дальше →
             </button>
-            {c.trainer && (
-              <button type="button" onClick={onTrainer} className="rounded-full border border-ai px-5 py-3 text-sm font-semibold text-ai hover:bg-ai hover:text-ink">
-                Попробовать мой подход: тренажёр
-              </button>
-            )}
           </div>
         </article>
       </div>

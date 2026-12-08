@@ -1,5 +1,5 @@
 import { useRef } from 'react'
-import { ALL_SKILLS, COMPANIES, REASONS, type ReasonId } from '@/data/career'
+import { ALL_SKILLS, ALLEY as COMPANIES, REASONS, type ReasonId } from '@/data/career'
 import { gsap, useGSAP } from '@/lib/gsap'
 
 type Props = {
@@ -37,14 +37,14 @@ export function Hud({ stops, active, visited, skills, reasons, activeLabel, onGo
                     type="button"
                     onClick={() => onGo(i)}
                     title={c ? `${c.year} · ${c.name}` : 'Офис MOX'}
-                    className={`relative flex size-7 shrink-0 items-center justify-center rounded-full border-2 font-mono text-[10px] transition ${
-                      isActive ? 'scale-110 border-paper' : 'border-line'
-                    }`}
+                    className={`relative flex shrink-0 items-center justify-center rounded-full border-2 font-mono text-[10px] transition ${
+                      c?.project ? 'size-2.5 sm:size-4' : 'size-4 sm:size-7'
+                    } ${isActive ? 'scale-125 border-paper' : 'border-line'}`}
                     style={{ background: done ? c!.color : c ? 'transparent' : '#9b8cff33' }}
                   >
-                    {c ? c.year.slice(2) : 'M'}
+                    <span className="hidden sm:inline">{c ? (c.project ? '' : c.year.slice(2)) : 'M'}</span>
                   </button>
-                  {i < stops - 1 && <span className={`mx-0.5 h-0.5 flex-1 rounded ${done ? 'bg-paper/70' : 'bg-line'}`} />}
+                  {i < stops - 1 && <span className={`h-0.5 min-w-0.5 flex-1 sm:mx-0.5 rounded ${done ? 'bg-paper/70' : 'bg-line'}`} />}
                 </li>
               )
             })}

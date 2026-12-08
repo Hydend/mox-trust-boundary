@@ -36,8 +36,9 @@ export function Hud({ stops, active, visited, skills, reasons, activeLabel, onGo
                   <button
                     type="button"
                     onClick={() => onGo(i)}
-                    title={c ? `${c.year} · ${c.name}` : 'Офис MOX'}
-                    className={`relative flex shrink-0 items-center justify-center rounded-full border-2 font-mono text-[10px] transition ${
+                    title={c ? `${c.project ? 'Проект' : c.year} · ${c.name}` : 'Офис MOX'}
+                    aria-label={`Идти к: ${c ? c.name : 'офис MOX'}${done ? ', посещено' : ''}`}
+                    className={`relative flex shrink-0 before:absolute before:-inset-2.5 before:content-[''] sm:before:-inset-1.5 items-center justify-center rounded-full border-2 font-mono text-[10px] transition ${
                       c?.project ? 'size-2.5 sm:size-4' : 'size-4 sm:size-7'
                     } ${isActive ? 'scale-125 border-paper' : 'border-line'}`}
                     style={{ background: done ? c!.color : c ? 'transparent' : '#9b8cff33' }}
@@ -58,10 +59,12 @@ export function Hud({ stops, active, visited, skills, reasons, activeLabel, onGo
             </span>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1" title="Причины работать со мной">
+          <div className="flex shrink-0 items-center gap-1" title="Причины работать со мной" role="list" aria-label="Причины работать со мной">
             {(Object.keys(REASONS) as ReasonId[]).map((id) => (
               <span
                 key={id}
+                role="listitem"
+                aria-label={`Причина ${REASONS[id].n}: ${reasons.has(id) ? 'собрана' : 'ещё не найдена'}`}
                 className={`reason-slot flex size-6 items-center justify-center rounded-md border font-mono text-[11px] transition ${
                   reasons.has(id) ? 'border-transparent bg-good text-ink' : 'border-line text-mute'
                 }`}
@@ -84,9 +87,12 @@ export function Hud({ stops, active, visited, skills, reasons, activeLabel, onGo
           </button>
         ) : (
           <p className="rounded-full bg-ink/70 px-4 py-2 font-mono text-[11px] text-paper/80 backdrop-blur">
-            листайте вниз — я пойду · {reasons.size}/3 причин
+            листайте вниз или нажмите на здание · {reasons.size}/3 причин
           </p>
         )}
+        <span className="sr-only" aria-live="polite">
+          Собрано причин: {reasons.size} из 3
+        </span>
       </div>
     </>
   )

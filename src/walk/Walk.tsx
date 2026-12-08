@@ -149,18 +149,22 @@ export function Walk() {
   )
 
   // Teleport to a stop: scroll so that its building is in front of the walker.
-  const goTo = (i: number) => {
+  const goTo = (i: number, onArrive?: () => void) => {
     const t = st.current
     if (!t) return
     const y = t.start + ((geo.centers[i] - geo.charX) / geo.distance) * (t.end - t.start)
     const lenis = getLenis()
-    if (lenis) lenis.scrollTo(y, { duration: 1.6, force: true })
-    else window.scrollTo({ top: y, behavior: 'smooth' })
+    if (lenis) lenis.scrollTo(y, { duration: 1.6, force: true, onComplete: onArrive })
+    else {
+      window.scrollTo({ top: y, behavior: 'smooth' })
+      if (onArrive) setTimeout(onArrive, 900)
+    }
   }
 
+  // Clicking a building far away walks to it first, then opens the door.
   const enter = (i: number) => {
     if (i !== activeRef.current) {
-      goTo(i)
+      goTo(i, () => setOpen(i))
       return
     }
     setOpen(i)

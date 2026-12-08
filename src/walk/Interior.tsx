@@ -12,6 +12,42 @@ type Props = {
   onClose: () => void
 }
 
+/** Modal focus: move focus inside on open, keep Tab inside, give it back to the opener on close. */
+export function useDialogFocus(root: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null
+    const el = root.current
+    const focusables = () => [...(el?.querySelectorAll<HTMLElement>('button, a[href]') ?? [])]
+    // The dialog fades in from visibility:hidden, which cannot take focus: wait for it.
+    let tries = 0
+    const t = setInterval(() => {
+      const first = focusables()[0]
+      first?.focus({ preventScroll: true })
+      if (++tries > 20 || (first && document.activeElement === first)) clearInterval(t)
+    }, 100)
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Tab') return
+      const f = focusables()
+      if (!f.length) return
+      const first = f[0]
+      const last = f[f.length - 1]
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault()
+        first.focus()
+      }
+    }
+    document.addEventListener('keydown', onKey)
+    return () => {
+      clearInterval(t)
+      document.removeEventListener('keydown', onKey)
+      opener?.focus?.({ preventScroll: true })
+    }
+  }, [root])
+}
+
 /** Lock page scroll (Lenis + native) while a room is open. */
 export function useScrollLock() {
   useEffect(() => {
@@ -35,6 +71,7 @@ export function Interior({ company: c, onCollect, onClose, ...initial }: Props) 
   const ghosts = useRef<HTMLElement[]>([])
   useEffect(() => () => ghosts.current.forEach((g) => g.remove()), [])
   useScrollLock()
+  useDialogFocus(root)
 
   const collect = () => {
     if (collected.current) return

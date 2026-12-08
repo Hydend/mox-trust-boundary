@@ -3,7 +3,7 @@ import { ZoneTag } from '@/components/ui'
 import { COMPANIES, REASONS, type ReasonId } from '@/data/career'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { AGENT_SPLIT, IDEAS, STRENGTHS } from '@/data/ideas'
-import { useScrollLock } from '@/walk/Interior'
+import { useDialogFocus, useScrollLock } from '@/walk/Interior'
 
 type Props = {
   reasons: Set<ReasonId>
@@ -17,6 +17,7 @@ export function Office({ reasons, onClose, onGo }: Props) {
   const open = reasons.size >= 3
   const ids = Object.keys(REASONS) as ReasonId[]
   useScrollLock()
+  useDialogFocus(root)
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
@@ -55,7 +56,7 @@ export function Office({ reasons, onClose, onGo }: Props) {
 
           {!open ? (
             <div className="mx-auto max-w-xl py-10 text-center">
-              <div className="lock o-item text-5xl">🔒</div>
+              <div className="lock o-item text-5xl" role="img" aria-label="Закрыто">🔒</div>
               <h3 className="o-item mt-4 font-display text-2xl font-semibold sm:text-3xl">Дверь пока закрыта</h3>
               <p className="o-item mt-3 text-mute">Она откроется, когда я соберу три причины, почему со мной стоит работать. Они спрятаны в зданиях на аллее.</p>
               <ul className="mt-8 grid gap-2 text-left">
@@ -83,7 +84,7 @@ export function Office({ reasons, onClose, onGo }: Props) {
             <>
               <p className="o-item font-mono text-xs tracking-widest text-ai uppercase">Офис MOX · 2026 · добро пожаловать</p>
               <h3 className="o-item mt-3 max-w-3xl font-display text-[clamp(1.6rem,4vw,3rem)] leading-tight font-semibold text-balance">
-                Пять лет, шесть компаний, пять своих проектов, один рюкзак. Вот почему со мной стоит работать.
+                Пять лет, пять компаний, курс EPAM, пять своих проектов и один рюкзак. Вот почему со мной стоит работать.
               </h3>
 
               <div className="mt-10 grid gap-3 [perspective:900px] lg:grid-cols-3">

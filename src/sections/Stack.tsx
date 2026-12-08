@@ -5,8 +5,8 @@ const STACK = [
   { group: 'Анимации и скролл', items: ['GSAP 3.15: ScrollTrigger, timeline', 'Lenis', '@gsap/react'], why: 'ScrollTrigger закрепляет сцену и превращает прокрутку в шаги персонажа, параллакс и смену дня и ночи. Timeline двигает двери, навыки в рюкзак и гирлянду квартала. Lenis сглаживает прокрутку и синхронизирован с тикером GSAP.' },
   { group: 'Готовые компоненты', items: ['React Bits: BlurText, ClickSpark', 'motion (зависимость React Bits)'], why: 'Ставятся исходниками, поэтому их можно править: BlurText переписан под валидную разметку. Неиспользуемые компоненты удалены из проекта.' },
   { group: 'Backend и данные', items: ['Нет'], why: 'Прогулка целиком на клиенте, данные — из резюме и описаний моих проектов. Живых вызовов модели нет — поэтому API-ключей в коде нет не потому, что спрятаны, а потому что их нет по устройству.' },
-  { group: 'Хостинг', items: ['Один статический index.html', 'GitHub — исходники'], why: 'Сборка vite-plugin-singlefile: весь JS и CSS внутри одного файла. Деплоится куда угодно — Vercel, Netlify, GitHub Pages.' },
-  { group: 'AI и среда', items: ['Claude Code', 'Claude Opus 5.5', 'MCP: встроенный браузер', 'shadcn CLI, gh, tsx'], why: 'Подробно — в разделе AI Workflow выше.' },
+  { group: 'Хостинг', items: ['Один статический index.html', 'GitHub — исходники', 'Google Fonts'], why: 'Сборка vite-plugin-singlefile: весь JS и CSS внутри одного файла, снаружи грузятся только шрифты Google Fonts. Деплоится на любой статический хостинг: Vercel, Netlify, GitHub Pages.' },
+  { group: 'AI и среда', items: ['Claude Code', 'Claude Opus 5.5', 'MCP: встроенный браузер', 'Субагент Claude Code', 'shadcn CLI, gh'], why: 'Подробно — в разделе AI Workflow выше.' },
 ]
 
 export function Stack() {

@@ -54,9 +54,3 @@ export const AGENT_SPLIT = {
   ai: ['ответы по базе знаний', 'квалификация обращения', 'черновики кода для интеграций'],
 }
 
-// Real prompts from building this site, shown as a Claude Code session.
-export const SESSION: { cmd: string; out: string }[] = [
-  { cmd: 'найди и поставь GSAP, Lenis, React Bits, потом задай вопросы', out: 'shadcn@latest сломан в npm → зафиксировал shadcn@3' },
-  { cmd: 'не понял. сделай прогулку по аллее мимо моих компаний', out: 'сцена, 6 зданий, день → ночь, рюкзак навыков' },
-  { cmd: 'добавь мои AI-проекты, убери тренажёр', out: '5 павильонов · tsc ✓ · 1440 px ✓ · 375 px ✓' },
-]

@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react'
 import { COMPANIES, REASONS, type ReasonId } from '@/data/career'
 import { gsap, useGSAP } from '@/lib/gsap'
 import { AGENT_SPLIT, STRENGTHS } from '@/data/ideas'
+import { MISTAKES, PROMPTS } from '@/data/workflow'
 import { useDialogFocus, useScrollLock } from '@/walk/Interior'
 
 type Props = {
@@ -142,6 +143,51 @@ export function Office({ reasons, onClose, onGo }: Props) {
                     </ul>
                   </article>
                 ))}
+              </div>
+
+              <h4 className="o-item mt-14 font-display text-xl font-semibold sm:text-2xl">Как сделан этот сайт</h4>
+              <p className="o-item mt-2 max-w-2xl text-sm text-mute">
+                Весь сайт собран в Claude Code. Мои ключевые промпты и ошибки, которые допустил AI и которые я поймал проверкой. Нажмите,
+                чтобы раскрыть.
+              </p>
+              <div className="mt-5 grid gap-3 lg:grid-cols-2">
+                <div className="o-item rounded-2xl border border-line p-5">
+                  <p className="font-mono text-[11px] tracking-widest text-ai uppercase">Промпты · {PROMPTS.length}</p>
+                  <ul className="mt-3 grid gap-2">
+                    {PROMPTS.map((pr) => (
+                      <li key={pr.title}>
+                        <details className="group rounded-xl bg-ink-2 px-4 py-3 [overflow-wrap:anywhere]">
+                          <summary className="cursor-pointer list-none text-sm font-semibold marker:hidden">
+                            <span className="mr-2 inline-block text-ai transition group-open:rotate-90">›</span>
+                            {pr.title}
+                          </summary>
+                          <blockquote className="mt-3 border-l-2 border-ai pl-3 font-mono text-xs leading-relaxed text-paper/90">{pr.text}</blockquote>
+                          <p className="mt-2 text-xs text-mute">{pr.why}</p>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="o-item rounded-2xl border border-line p-5">
+                  <p className="font-mono text-[11px] tracking-widest text-bad uppercase">Где AI ошибался · {MISTAKES.length}</p>
+                  <ul className="mt-3 grid gap-2">
+                    {MISTAKES.map((m) => (
+                      <li key={m.title}>
+                        <details className="group rounded-xl bg-ink-2 px-4 py-3 [overflow-wrap:anywhere]">
+                          <summary className="cursor-pointer list-none text-sm font-semibold marker:hidden">
+                            <span className="mr-2 inline-block text-bad transition group-open:rotate-90">›</span>
+                            {m.title}
+                          </summary>
+                          <p className="mt-3 text-xs text-mute">{m.text}</p>
+                          <p className="mt-2 text-xs">
+                            <span className="text-good">Исправление: </span>
+                            {m.fix}
+                          </p>
+                        </details>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
 
               <p className="o-item mt-12 font-mono text-xs text-mute">full-time · GMT+5 · старт через 3–4 недели после оффера, а изучать процессы начну сразу</p>

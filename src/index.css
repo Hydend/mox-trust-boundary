@@ -96,3 +96,6 @@ html.lenis, html.lenis body { height: auto; }
 .gate-post { position: absolute; bottom: 0; width: 6px; height: 100%; background: #3a3542; border-radius: 3px; }
 .gate-sign { background: #fff7ea; color: #3a2f55; box-shadow: 0 6px 18px rgb(0 0 0 / .18); }
 .bulb { background: #ffe39a; box-shadow: 0 0 calc(var(--night) * 14px) calc(var(--night) * 4px) rgb(255 214 120 / .9); opacity: calc(.45 + var(--night) * .55); animation: twinkle 2.4s ease-in-out infinite; }
+
+/* Safari still draws the native <details> marker */
+summary::-webkit-details-marker { display: none; }

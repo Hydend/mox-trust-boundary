@@ -36,7 +36,7 @@ export function Run({ result, runId, history, onReveal }: Props) {
   return (
     <Section id="run">
       <div ref={root}>
-        <Eyebrow n="02">Прогон</Eyebrow>
+        <Eyebrow n="03">Прогон</Eyebrow>
         <H2>100 обращений через вашу раскладку</H2>
 
         {!result && (

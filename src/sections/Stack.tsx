@@ -2,9 +2,9 @@ import { Eyebrow, H2, Section } from '@/components/ui'
 
 const STACK = [
   { group: 'Frontend', items: ['React 19', 'TypeScript', 'Vite 8', 'Tailwind CSS 4'], why: 'React нужен ради useGSAP и компонентов React Bits; Vite — быстрая сборка и выгрузка в один HTML-файл.' },
-  { group: 'Анимации и скролл', items: ['GSAP 3.15: Flip, Draggable, ScrollTrigger', 'Lenis', '@gsap/react'], why: 'Flip анимирует перенос карточек между зонами, Draggable — перетаскивание на десктопе, Lenis синхронизирован с тикером GSAP.' },
+  { group: 'Анимации и скролл', items: ['GSAP 3.15: Flip, Draggable, ScrollTrigger', 'Lenis', '@gsap/react'], why: 'ScrollTrigger закрепляет сцену и превращает прокрутку в шаги персонажа, параллакс и смену дня и ночи; Flip и Draggable — карточки в тренажёре. Lenis сглаживает прокрутку и синхронизирован с тикером GSAP.' },
   { group: 'Готовые компоненты', items: ['React Bits: BlurText, CountUp, DecryptedText, ClickSpark', 'motion (зависимость React Bits)'], why: 'Ставятся исходниками, поэтому их можно править: BlurText переписан под валидную разметку.' },
-  { group: 'Backend и данные', items: ['Нет'], why: 'Симуляция детерминированная и целиком на клиенте. Живых вызовов модели нет — поэтому API-ключей в коде нет не потому, что спрятаны, а потому что их нет по устройству.' },
+  { group: 'Backend и данные', items: ['Нет'], why: 'Прогулка и симуляция целиком на клиенте, данные — из резюме. Живых вызовов модели нет — поэтому API-ключей в коде нет не потому, что спрятаны, а потому что их нет по устройству.' },
   { group: 'Хостинг', items: ['Один статический index.html', 'GitHub — исходники'], why: 'Сборка vite-plugin-singlefile: весь JS и CSS внутри одного файла. Деплоится куда угодно — Vercel, Netlify, GitHub Pages.' },
   { group: 'AI и среда', items: ['Claude Code', 'Claude Opus 5.5', 'MCP: встроенный браузер', 'shadcn CLI, gh, tsx'], why: 'Подробно — в разделе AI Workflow выше.' },
 ]
@@ -13,7 +13,7 @@ export function Stack() {
   return (
     <Section id="stack">
       <Eyebrow n="06">Стек</Eyebrow>
-      <H2>Ровно столько технологий, сколько нужно восьми карточкам и ста точкам</H2>
+      <H2>Ровно столько технологий, сколько нужно одной аллее и одному тренажёру</H2>
       <div className="mt-10 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
         {STACK.map((s) => (
           <div key={s.group} className="reveal flex flex-col rounded-2xl border border-line p-5">

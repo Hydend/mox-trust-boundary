@@ -39,3 +39,55 @@ html.lenis, html.lenis body { height: auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+/* ───────── Walk scene ───────── */
+.scene {
+  --sky-top: #f6b388; --sky-bot: #fde3c4; --night: 0; --ink-on-sky: #3a2a22;
+}
+.sun { top: 18vh; background: radial-gradient(circle, #fff6d8 0 45%, #ffd27a 60%, transparent 72%); box-shadow: 0 0 120px 40px rgb(255 214 140 / .45); }
+.moon { background: radial-gradient(circle at 35% 35%, #fffbea, #d9d4c4 70%); box-shadow: 0 0 60px 10px rgb(255 250 220 / .25); }
+.star { animation: twinkle 3s ease-in-out infinite; }
+@keyframes twinkle { 50% { opacity: .25; } }
+
+.far-b { background: color-mix(in oklab, var(--sky-top) 55%, #1b1830); }
+
+.tree { transform: scale(var(--s)); transform-origin: bottom center; }
+.tree .trunk { position: absolute; bottom: 0; left: -5px; width: 10px; height: 46px; border-radius: 4px; background: #6b4a35; }
+.tree .crown {
+  position: absolute; bottom: 36px; left: -38px; width: 76px; height: 76px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #8fd07a, #3f8a4e 70%);
+  box-shadow: -26px 14px 0 -8px #4e9a57, 26px 16px 0 -10px #3c7f47;
+  filter: brightness(calc(1 - var(--night) * .55));
+}
+
+.layer-world { filter: brightness(calc(1 - var(--night) * .38)) saturate(calc(1 - var(--night) * .2)); }
+.alley {
+  background:
+    linear-gradient(180deg, #b9ab95 0 10%, transparent 10%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / .07) 0 2px, transparent 2px 64px),
+    linear-gradient(180deg, #e3d6bf, #cdbda2);
+  background-color: #d8c9ae;
+}
+
+.window { background: linear-gradient(135deg, color-mix(in oklab, var(--sky-bot) 75%, #6f8db8), color-mix(in oklab, var(--sky-top) 50%, #2b3550)); }
+.window .glow { background: #ffd47e; opacity: 0; box-shadow: 0 0 12px 2px rgb(255 205 110 / .6); }
+.window[data-lit="true"] .glow { opacity: var(--night); }
+.door-light { opacity: calc(var(--night) * .85); }
+.neon { text-shadow: 0 0 6px currentColor, 0 0 18px currentColor, 0 0 40px #9b8cff; }
+.beacon { animation: blink 1.4s steps(2, jump-none) infinite; box-shadow: 0 0 10px 2px #ff6b6b; }
+@keyframes blink { 50% { opacity: .2; } }
+
+.lamp { width: 8px; margin-left: -4px; background: linear-gradient(90deg, #2b2a33, #47454f); border-radius: 4px 4px 0 0; }
+.lamp::before { content: ""; position: absolute; top: -6px; left: -12px; width: 32px; height: 12px; border-radius: 8px 8px 3px 3px; background: #2b2a33; }
+.lamp-light {
+  position: absolute; top: 6px; left: -70px; width: 148px; height: 220px;
+  background: radial-gradient(ellipse at 50% 0%, rgb(255 214 140 / .55), transparent 65%);
+  opacity: var(--night);
+}
+
+.bubble { animation: bubble-in .45s cubic-bezier(.2,1.4,.4,1) both; }
+.bubble::after { content: ""; position: absolute; top: 100%; left: 18%; border: 8px solid transparent; border-top-color: #fff; }
+@keyframes bubble-in { from { opacity: 0; transform: translate(-20%, 10px) scale(.9); } }
+.enter-btn { animation: pulse-ring 2s ease-out infinite; }
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgb(239 236 230 / .55); } 70%, 100% { box-shadow: 0 0 0 18px rgb(239 236 230 / 0); } }
+.building:focus-visible > div { outline: 3px solid var(--a); outline-offset: 4px; }

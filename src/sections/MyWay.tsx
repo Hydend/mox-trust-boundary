@@ -29,7 +29,7 @@ const PROOF = [
 export function MyWay({ unlocked, onUnlock }: { unlocked: boolean; onUnlock: () => void }) {
   return (
     <Section id="myway">
-      <Eyebrow n="03">Как разложил я</Eyebrow>
+      <Eyebrow n="04">Как разложил я</Eyebrow>
       <H2>Граница доверия проходит не по возможностям модели, а по цене её ошибки.</H2>
       {unlocked ? (
         <Unlocked />

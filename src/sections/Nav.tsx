@@ -1,9 +1,8 @@
 import { scrollToId } from '@/lib/smooth-scroll'
 
 const LINKS = [
+  ['walk', 'Прогулка'],
   ['board', 'Тренажёр'],
-  ['myway', 'Как я'],
-  ['formox', 'Для MOX'],
   ['workflow', 'AI Workflow'],
   ['stack', 'Стек'],
 ] as const
@@ -17,7 +16,7 @@ export function Nav({ attempts }: { attempts: number }) {
             <span className="h-4 w-2 rounded-sm bg-ai" />
             <span className="h-4 w-2 rounded-sm bg-paper" />
           </span>
-          <span className="hidden sm:inline">Граница доверия</span>
+          <span className="hidden sm:inline">Жанибек Жулкенов</span>
         </button>
         {/* w-max + ml-auto: right-aligned on desktop, scrollable from the first link on phones. */}
         <div className="-mr-5 min-w-0 flex-1 overflow-x-auto pr-5 [scrollbar-width:none] sm:mr-0 sm:pr-0">

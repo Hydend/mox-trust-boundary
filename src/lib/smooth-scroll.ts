@@ -21,6 +21,8 @@ export function initSmoothScroll() {
 export function scrollToId(id: string) {
   const el = document.getElementById(id)
   if (!el) return
-  if (lenis) lenis.scrollTo(el, { offset: -64, duration: 1.2 })
+  if (lenis) lenis.scrollTo(el, { offset: -64, duration: 1.2, force: true })
   else el.scrollIntoView({ behavior: 'smooth' })
 }
+
+export const getLenis = () => lenis

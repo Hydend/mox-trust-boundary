@@ -1,7 +1,7 @@
 import { Eyebrow, H2, Section, ZoneTag } from '@/components/ui'
 import type { Zone } from '@/data/steps'
 
-const IDEAS: { title: string; text: string; split: { zone: Zone; what: string }[] }[] = [
+export const IDEAS: { title: string; text: string; split: { zone: Zone; what: string }[] }[] = [
   {
     title: 'Агент-брифер вместо первого созвона',
     text: 'Клиент заполняет бриф в диалоге: агент задаёт уточняющие вопросы, ловит противоречия и отдаёт команде структурированную сводку.',

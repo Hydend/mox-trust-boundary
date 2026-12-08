@@ -4,7 +4,6 @@ import { gsap, ScrollTrigger, useGSAP } from '@/lib/gsap'
 import { simulate, type Layout, type Result } from '@/lib/sim'
 import { initSmoothScroll, scrollToId } from '@/lib/smooth-scroll'
 import { Board } from '@/sections/Board'
-import { ForMox } from '@/sections/ForMox'
 import { Footer } from '@/sections/Footer'
 import { Hero } from '@/sections/Hero'
 import { MyWay } from '@/sections/MyWay'
@@ -12,6 +11,7 @@ import { Nav } from '@/sections/Nav'
 import { Run } from '@/sections/Run'
 import { Stack } from '@/sections/Stack'
 import { Workflow } from '@/sections/Workflow'
+import { Walk } from '@/walk/Walk'
 
 export default function App() {
   const [layout, setLayout] = useState<Partial<Record<number, Zone>>>({})
@@ -52,10 +52,10 @@ export default function App() {
       <Nav attempts={history.length} />
       <main ref={main}>
         <Hero />
+        <Walk onTrainer={() => setTimeout(() => scrollToId('board'), 60)} />
         <Board layout={layout} onChange={setLayout} onRun={run} attempts={history.length} />
         <Run result={result} runId={history.length} history={history} onReveal={reveal} />
         <MyWay unlocked={unlocked} onUnlock={reveal} />
-        <ForMox />
         <Workflow />
         <Stack />
       </main>

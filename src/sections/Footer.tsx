@@ -10,7 +10,7 @@ export function Footer() {
           <a href="https://t.me/zhzhanibek" target="_blank" rel="noreferrer" className="rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink transition hover:bg-white">
             Telegram @zhzhanibek
           </a>
-          <a href="https://linkedin.com/in/zhanibek-zhulkenov" target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold transition hover:border-paper">
+          <a href="https://www.linkedin.com/in/zhanibekzhulkenov/" target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold transition hover:border-paper">
             LinkedIn
           </a>
           <a href="https://github.com/Hydend/mox-trust-boundary" target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold transition hover:border-paper">

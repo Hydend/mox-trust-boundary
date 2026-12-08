@@ -149,7 +149,7 @@ export function Office({ reasons, onClose, onGo }: Props) {
                 <a href="https://t.me/zhzhanibek" target="_blank" rel="noreferrer" className="rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink hover:bg-white">
                   Написать в Telegram
                 </a>
-                <a href="https://linkedin.com/in/zhanibek-zhulkenov" target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold hover:border-paper">
+                <a href="https://www.linkedin.com/in/zhanibekzhulkenov/" target="_blank" rel="noreferrer" className="rounded-full border border-line px-6 py-3 text-sm font-semibold hover:border-paper">
                   LinkedIn
                 </a>
               </div>

@@ -1,5 +1,5 @@
 import { Eyebrow, H2, Section } from '@/components/ui'
-import { CHECKS, MISTAKES, PROMPTS, SPLIT, STAGES, STAGES_NOTE, TOKENS, TOOLS } from '@/data/workflow'
+import { CHECKS, SPLIT, STAGES, STAGES_NOTE, TOKENS, TOOLS } from '@/data/workflow'
 
 function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -17,8 +17,8 @@ export function Workflow() {
       <Eyebrow n="02">AI Workflow</Eyebrow>
       <H2>Как это сделано: процесс, а не только результат</H2>
       <p className="reveal mt-5 max-w-2xl text-mute">
-        Всё приложение написано в Claude Code. Ниже — что делал агент, что решал я, где модель ошиблась и как это ловилось. Полная версия с
-        таймингами — в AI_WORKLOG.md в репозитории.
+        Всё приложение написано в Claude Code. Ниже — что делал агент, что решал я, как проверялся результат и сколько это заняло. Полная версия —
+        в AI_WORKLOG.md в репозитории.
       </p>
 
       <Block title="Инструменты, модели, MCP">
@@ -50,31 +50,19 @@ export function Workflow() {
         </div>
       </Block>
 
-      <Block title="Ключевые промпты и как ставился контекст">
-        <div className="grid gap-3">
-          {PROMPTS.map((p) => (
-            <figure key={p.title} className="rounded-2xl border border-line p-5">
-              <figcaption className="font-mono text-xs text-mute">{p.title}</figcaption>
-              <blockquote className="mt-2 border-l-2 border-ai pl-4 font-mono text-sm text-paper/90">{p.text}</blockquote>
-              <p className="mt-3 text-sm text-mute">{p.why}</p>
-            </figure>
-          ))}
-        </div>
-      </Block>
-
-      <Block title={`Где AI ошибался · ${MISTAKES.length}`}>
-        <div className="grid gap-3 md:grid-cols-2">
-          {MISTAKES.map((m) => (
-            <div key={m.title} className="rounded-2xl border border-line p-5">
-              <p className="font-semibold text-bad">{m.title}</p>
-              <p className="mt-2 text-sm text-mute">{m.text}</p>
-              <p className="mt-3 text-sm">
-                <span className="text-good">Исправление: </span>
-                {m.fix}
-              </p>
-            </div>
-          ))}
-        </div>
+      <Block title="Промпты и ошибки AI">
+        <p className="max-w-2xl text-sm text-mute">
+          Ключевые промпты, как ставился контекст и все ошибки модели с исправлениями — в{' '}
+          <a
+            href="https://github.com/Hydend/mox-trust-boundary/blob/main/AI_WORKLOG.md"
+            target="_blank"
+            rel="noreferrer"
+            className="text-paper underline decoration-ai underline-offset-4 hover:decoration-paper"
+          >
+            AI_WORKLOG.md
+          </a>
+          .
+        </p>
       </Block>
 
       <Block title="Как проверялся результат">

@@ -28,3 +28,35 @@ export const IDEAS: { title: string; text: string; split: { zone: Zone; what: st
     ],
   },
 ]
+
+// How I build with AI. Source: my application for this vacancy.
+export const STRENGTHS: { title: string; text: string; tags: string[] }[] = [
+  {
+    title: 'ИИ в работе всей команды',
+    text: 'На основной работе ТЗ собираю по шаблону через ИИ и передаю фронту, бэку и QA. Задачу закрываем обменом md-файлами и закрывающими документами, поэтому контекст не теряется между людьми.',
+    tags: ['ТЗ через ИИ', 'md-артефакты'],
+  },
+  {
+    title: 'Проверяю, а не верю на слово',
+    text: 'LLM as a judge оценивает ответы модели, субагенты ведут отдельные исследования. Ответы агента проверяю на реальных переписках, а не на демо.',
+    tags: ['LLM as a judge', 'субагенты'],
+  },
+  {
+    title: 'Внедрение без иллюзий',
+    text: 'Стараюсь встраивать ИИ в процессы бесшовно. Но честно говорю бизнесу, что процессы всё равно немного поменяются, и закладываю это с первого дня.',
+    tags: ['процессы', 'change management'],
+  },
+]
+
+// Real split in my current project: the AI agent for Kommo CRM.
+export const AGENT_SPLIT = {
+  me: ['сценарии диалога', 'границы агента', 'момент передачи человеку', 'проверка ответов на реальных переписках'],
+  ai: ['ответы по базе знаний', 'квалификация обращения', 'черновики кода для интеграций'],
+}
+
+// Real prompts from building this site, shown as a Claude Code session.
+export const SESSION: { cmd: string; out: string }[] = [
+  { cmd: 'найди и поставь GSAP, Lenis, React Bits, потом задай вопросы', out: 'shadcn@latest сломан в npm → зафиксировал shadcn@3' },
+  { cmd: 'не понял. сделай прогулку по аллее мимо моих компаний', out: 'сцена, 6 зданий, день → ночь, рюкзак навыков' },
+  { cmd: 'добавь мои AI-проекты, убери тренажёр', out: '5 павильонов · tsc ✓ · 1440 px ✓ · 375 px ✓' },
+]

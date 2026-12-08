@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react'
 import { ZoneTag } from '@/components/ui'
 import { COMPANIES, REASONS, type ReasonId } from '@/data/career'
 import { gsap, useGSAP } from '@/lib/gsap'
-import { IDEAS } from '@/data/ideas'
+import { AGENT_SPLIT, IDEAS, SESSION, STRENGTHS } from '@/data/ideas'
 import { useScrollLock } from '@/walk/Interior'
 
 type Props = {
@@ -33,6 +33,7 @@ export function Office({ reasons, onClose, onGo }: Props) {
         tl.from(q('.light'), { scale: 0, autoAlpha: 0, duration: 1.1, ease: 'expo.out' }, 0)
           .from(q('.o-item'), { autoAlpha: 0, y: 30, stagger: 0.08, duration: 0.6, ease: 'power3.out' }, 0.3)
           .from(q('.reason-card'), { autoAlpha: 0, y: 40, rotateX: -30, transformOrigin: '50% 0%', stagger: 0.15, duration: 0.8, ease: 'back.out(1.6)' }, 0.5)
+          .from(q('.term-line'), { autoAlpha: 0, x: -12, stagger: 0.22, duration: 0.4, ease: 'power2.out' }, 1.1)
       } else {
         tl.from(q('.o-item'), { autoAlpha: 0, y: 20, stagger: 0.06, duration: 0.4 }, 0.1).fromTo(q('.lock'), { rotation: -12 }, { rotation: 12, repeat: 5, yoyo: true, duration: 0.08 }, 0.3)
       }
@@ -100,6 +101,73 @@ export function Office({ reasons, onClose, onGo }: Props) {
                 })}
               </div>
 
+              <h4 className="o-item mt-14 font-display text-xl font-semibold sm:text-2xl">Как я строю с ИИ</h4>
+              <p className="o-item mt-2 max-w-2xl text-sm text-mute">
+                Код пишет агент, а я отвечаю за постановку, границы и проверку. Поэтому результат можно объяснить и защитить.
+              </p>
+
+              <div className="mt-5 grid gap-3 lg:grid-cols-5">
+                <article className="o-item flex flex-col overflow-hidden rounded-2xl border border-ai/50 bg-[#0e0c1c] lg:col-span-3">
+                  <div className="flex items-center gap-2 border-b border-line px-4 py-2.5">
+                    <span className="size-2.5 rounded-full bg-bad/70" />
+                    <span className="size-2.5 rounded-full bg-[#f0a81c]/70" />
+                    <span className="size-2.5 rounded-full bg-good/70" />
+                    <span className="ml-2 font-mono text-[11px] text-mute">claude code · этот сайт</span>
+                  </div>
+                  <div className="grid gap-3 p-4 font-mono text-[12px] leading-relaxed sm:text-[13px]">
+                    {SESSION.map((l) => (
+                      <div key={l.cmd} className="term-line">
+                        <p>
+                          <span className="text-ai">›</span> {l.cmd}
+                        </p>
+                        <p className="text-good">✓ {l.out}</p>
+                      </div>
+                    ))}
+                  </div>
+                  <p className="mt-auto border-t border-line px-4 py-3 text-sm text-paper/85">
+                    <b className="font-semibold">Claude Code и Codex — моя основная среда.</b> Свои проекты веду как разработчик. Этот сайт
+                    собран за ~66 минут работы агента, а 16 ошибок AI, которые я поймал, описаны в разделе AI Workflow.
+                  </p>
+                </article>
+
+                <article className="o-item flex flex-col rounded-2xl border border-line p-5 lg:col-span-2">
+                  <h5 className="font-semibold">Агент для Kommo CRM: кто за что отвечает</h5>
+                  <p className="mt-1 text-xs text-mute">мой текущий проект, медицинская клиника</p>
+                  <div className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <p className="mb-2 font-mono text-[11px] tracking-widest text-human uppercase">Я</p>
+                      <ul className="grid gap-1.5">
+                        {AGENT_SPLIT.me.map((x) => (
+                          <li key={x} className="rounded-md bg-ink-2 px-2 py-1.5">{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div>
+                      <p className="mb-2 font-mono text-[11px] tracking-widest text-ai uppercase">ИИ</p>
+                      <ul className="grid gap-1.5">
+                        {AGENT_SPLIT.ai.map((x) => (
+                          <li key={x} className="rounded-md bg-ai/10 px-2 py-1.5">{x}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <div className="mt-3 grid gap-3 lg:grid-cols-3">
+                {STRENGTHS.map((st) => (
+                  <article key={st.title} className="o-item flex flex-col rounded-2xl border border-line p-5">
+                    <h5 className="font-semibold">{st.title}</h5>
+                    <p className="mt-2 text-sm text-mute">{st.text}</p>
+                    <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
+                      {st.tags.map((t) => (
+                        <li key={t} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-paper/80">{t}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+
               <h4 className="o-item mt-14 font-display text-xl font-semibold sm:text-2xl">Что бы я сделал у вас в первые недели</h4>
               <p className="o-item mt-2 max-w-2xl text-sm text-mute">Гипотезы, а не план: я не знаю ваших процессов изнутри. В каждой заранее видно, где граница доверия ИИ.</p>
               <div className="mt-5 grid gap-3 lg:grid-cols-3">
@@ -119,7 +187,8 @@ export function Office({ reasons, onClose, onGo }: Props) {
                 ))}
               </div>
 
-              <div className="o-item mt-12 flex flex-wrap gap-3">
+              <p className="o-item mt-12 font-mono text-xs text-mute">full-time · GMT+5 · старт через 3–4 недели после оффера, а изучать процессы начну сразу</p>
+              <div className="o-item mt-4 flex flex-wrap gap-3">
                 <a href="https://t.me/zhzhanibek" target="_blank" rel="noreferrer" className="rounded-full bg-paper px-6 py-3 text-sm font-semibold text-ink hover:bg-white">
                   Написать в Telegram
                 </a>

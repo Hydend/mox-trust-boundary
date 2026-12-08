@@ -1,8 +1,7 @@
 import { useEffect, useRef } from 'react'
-import { ZoneTag } from '@/components/ui'
 import { COMPANIES, REASONS, type ReasonId } from '@/data/career'
 import { gsap, useGSAP } from '@/lib/gsap'
-import { AGENT_SPLIT, IDEAS, STRENGTHS } from '@/data/ideas'
+import { AGENT_SPLIT, STRENGTHS } from '@/data/ideas'
 import { useDialogFocus, useScrollLock } from '@/walk/Interior'
 
 type Props = {
@@ -139,25 +138,6 @@ export function Office({ reasons, onClose, onGo }: Props) {
                     <ul className="mt-auto flex flex-wrap gap-1.5 pt-4">
                       {st.tags.map((t) => (
                         <li key={t} className="rounded-md border border-line px-2 py-0.5 font-mono text-[11px] text-paper/80">{t}</li>
-                      ))}
-                    </ul>
-                  </article>
-                ))}
-              </div>
-
-              <h4 className="o-item mt-14 font-display text-xl font-semibold sm:text-2xl">Что бы я сделал у вас в первые недели</h4>
-              <p className="o-item mt-2 max-w-2xl text-sm text-mute">Гипотезы, а не план: я не знаю ваших процессов изнутри. В каждой заранее видно, где граница доверия ИИ.</p>
-              <div className="mt-5 grid gap-3 lg:grid-cols-3">
-                {IDEAS.map((idea) => (
-                  <article key={idea.title} className="o-item flex flex-col rounded-2xl border border-line p-5">
-                    <h5 className="font-semibold">{idea.title}</h5>
-                    <p className="mt-2 text-sm text-mute">{idea.text}</p>
-                    <ul className="mt-auto grid gap-1.5 pt-4">
-                      {idea.split.map((s) => (
-                        <li key={s.what} className="flex items-center justify-between gap-2 text-xs">
-                          <span>{s.what}</span>
-                          <ZoneTag zone={s.zone} />
-                        </li>
                       ))}
                     </ul>
                   </article>

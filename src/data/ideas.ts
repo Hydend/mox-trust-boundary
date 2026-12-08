@@ -1,34 +1,3 @@
-import type { Zone } from '@/components/ui'
-
-// Hypotheses for MOX, each with the trust boundary marked.
-export const IDEAS: { title: string; text: string; split: { zone: Zone; what: string }[] }[] = [
-  {
-    title: 'Агент-брифер вместо первого созвона',
-    text: 'Клиент заполняет бриф в диалоге: агент задаёт уточняющие вопросы, ловит противоречия и отдаёт команде структурированную сводку.',
-    split: [
-      { zone: 'ai', what: 'вопросы, структура, сводка' },
-      { zone: 'human', what: 'решение, браться ли за проект' },
-    ],
-  },
-  {
-    title: 'Черновик коммерческого предложения',
-    text: 'Из брифа и шаблонов студии собирается КП: состав работ, этапы, похожие кейсы. Менеджер правит, а не пишет с нуля.',
-    split: [
-      { zone: 'ai', what: 'состав работ и кейсы' },
-      { zone: 'check', what: 'формулировки и этапы' },
-      { zone: 'human', what: 'цена и сроки — всегда' },
-    ],
-  },
-  {
-    title: 'RAG по архиву прошлых проектов',
-    text: '«Сколько заняла похожая задача и где мы ошиблись в оценке?» Ответ со ссылками на проекты. Ответ без источника не показывается.',
-    split: [
-      { zone: 'ai', what: 'поиск и ссылки на источники' },
-      { zone: 'human', what: 'финальная оценка бюджета' },
-    ],
-  },
-]
-
 // How I build with AI. Source: my application for this vacancy.
 export const STRENGTHS: { title: string; text: string; tags: string[] }[] = [
   {
